@@ -51,7 +51,7 @@ gravity:{n:'Gravity',c:'#312e81',cost:180,r:90,dmg:[8,12,16,20],up:[270,450,630]
 frost:{n:'Freeze',c:'#2bb8d6',cost:90,r:110,cd:1,dmg:[15,22.5,30,37.5],up:[130,230,360]}};
 const K={n:{hp:100,sp:30,life:1,gp:5,r:11,c:'#c9577a'},e:{hp:500,sp:25,life:3,gp:20,r:14,c:'#777'},b:{hp:2000,sp:20,life:10,gp:100,r:18,c:'#222'}};
 let gp,lives,wave,kills,pow,towers,foes,fx,queue,gap,wait,dist,pick=null,sel=null,paused=false,speed=1,mute=false,dead,ac,last=0,snd={};
-const key=(x,y)=>y*W+x,at=(x,y)=>towers.find(t=>t.x==x&&t.y==y),mult=()=>Math.pow(1.1,pow),powCost=()=>Math.round(100*Math.pow(1.25,pow));
+const key=(x,y)=>y*W+x,at=(x,y)=>towers.find(t=>t.x==x&&t.y==y),mult=()=>Math.pow(1.1,pow),powCost=()=>Math.round(100*Math.pow(1.40,pow));
 const nb=(x,y)=>[[x+1,y],[x,y-1],[x,y+1],[x-1,y]].filter(([a,b])=>a>=0&&b>=0&&a<W&&b<H);
 function flow(block){const d=Array(W*H).fill(1e9),q=[[W-1,M]];d[key(W-1,M)]=0;
 for(let i=0;i<q.length;i++){const[x,y]=q[i];for(const[a,b]of nb(x,y))if(d[key(a,b)]>1e8&&!at(a,b)&&key(a,b)!==block){d[key(a,b)]=d[key(x,y)]+1;q.push([a,b])}}return d}
